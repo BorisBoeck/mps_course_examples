@@ -39,6 +39,8 @@ static void write_data(const uint8_t *data, uint16_t length)
 
 static void reset_display(void)
 {
+    HAL_GPIO_WritePin(DISPLAY_RES_GPIO_Port, DISPLAY_RES_Pin, GPIO_PIN_SET);
+    HAL_Delay(10U);
     HAL_GPIO_WritePin(DISPLAY_RES_GPIO_Port, DISPLAY_RES_Pin, GPIO_PIN_RESET);
     HAL_Delay(10U);
     HAL_GPIO_WritePin(DISPLAY_RES_GPIO_Port, DISPLAY_RES_Pin, GPIO_PIN_SET);
@@ -47,8 +49,15 @@ static void reset_display(void)
 
 bool ssd1306_init(void)
 {
-    reset_display();
+	cs_high();
+	dc_data();
 
+	/* Enable SPI before selecting the display.
+	 * This ensures that SCLK has already settled to its CPOL = LOW idle state before CS becomes active.*/
+    __HAL_SPI_ENABLE(&hspi1);
+    HAL_Delay(1U);
+
+    reset_display();
 
     write_command(0xAE);
     write_command(0xD5); write_command(0x80);
