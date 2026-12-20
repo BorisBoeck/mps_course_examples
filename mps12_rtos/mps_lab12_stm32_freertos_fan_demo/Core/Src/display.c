@@ -29,21 +29,15 @@ void display_show_status(const fan_status_t *status)
     sh1106_set_cursor(0U, 0U);
     sh1106_write_string("RTOS FAN DEMO");
 
-    (void)snprintf(line, sizeof(line),
-                   "INPUT: %3u%%",
-                   status->input_percent);
+    (void)snprintf(line, sizeof(line), "INPUT: %3u%%", status->input_percent);
     sh1106_set_cursor(0U, 2U);
     sh1106_write_string(line);
 
-    (void)snprintf(line, sizeof(line),
-                   "PWM:   %3u%%",
-                   status->pwm_percent);
+    (void)snprintf(line, sizeof(line), "PWM:   %3u%%", status->pwm_percent);
     sh1106_set_cursor(0U, 3U);
     sh1106_write_string(line);
 
-    (void)snprintf(line, sizeof(line),
-                   "RPM: %5u",
-                   status->rpm);
+    (void)snprintf(line, sizeof(line), "RPM: %5u", status->rpm);
     sh1106_set_cursor(0U, 4U);
     sh1106_write_string(line);
 
